@@ -1,5 +1,7 @@
 // Runs the Python twin in the browser. Used by the static (Vercel) build only.
-const PYODIDE = import.meta.env.VITE_PYODIDE_URL || 'https://cdn.jsdelivr.net/pyodide/v314.0.8/full/'
+// Relative addresses count from this worker's folder (assets/), so the site also works below a sub-path.
+const PYODIDE = new URL(import.meta.env.VITE_PYODIDE_URL || 'https://cdn.jsdelivr.net/pyodide/v314.0.8/full/', self.location.href).href
+const FILES = new URL('../py/', self.location.href).href
 const TICK_MS = 50, SEND_MS = 250
 let twin
 
@@ -12,7 +14,7 @@ async function boot() {
   await py.loadPackage('numpy', { messageCallback: () => {} })
   status('Loading the twin and its models…')
   const get = async (f) => {
-    const r = await fetch('/py/' + f)
+    const r = await fetch(FILES + f)
     if (!r.ok) throw new Error('Missing file ' + f)
     return r
   }
