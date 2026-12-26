@@ -31,7 +31,8 @@ Open http://127.0.0.1:8000. On Windows use `.venv\Scripts\python` and `.venv\Scr
 ## Deploy to Vercel
 
 1. In Vercel choose **Add New → Project** and import this repository.
-2. Leave every setting as it is (`vercel.json` holds the build settings, and the root directory must stay `./`).
+2. Set **Application Preset** to **Other**. Vercel may preselect *Services* because it finds both Python and Vite; do not
+   use that or the FastAPI option. Keep the root directory at `./`. `vercel.json` holds the build settings.
 3. Select **Deploy**. Each later push to `main` deploys again.
 
 Vercel does not keep a Python server running, so this build runs the same Python twin inside the visitor's browser
