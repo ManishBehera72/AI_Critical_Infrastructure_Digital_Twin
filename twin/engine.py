@@ -44,7 +44,6 @@ class Engine:
     def __init__(self, db=":memory:", seed=42):
         self.lock = threading.RLock()
         self.model = Model()
-        self.model.forest, self.model.classifier        # load now, not on the first alert
         self.store = Store(db)
         self.speed = 48                                 # ticks per second (48 = 12 h of asset time)
         self.reset("normal", seed)
@@ -90,6 +89,23 @@ class Engine:
         except ValueError as e:
             raise EngineError(str(e)) from None
         self.reset("normal", 0, src)
+
+    def control(self, action, speed=None, scenario="normal", seed=42, file=None):
+        if action == "start":
+            self.running = not self.finished
+        elif action == "pause":
+            self.running = False
+        elif action == "step":
+            for _ in range(4):
+                self.tick()
+        elif action == "speed":
+            self.speed = int(np.clip(speed or self.speed, 1, 384))
+        elif action == "reset":
+            self.reset(scenario, int(np.clip(seed, 0, 10 ** 6)))
+        elif action == "replay":
+            self.load_replay(file)
+        else:
+            raise EngineError("unknown action")
 
     @property
     def day(self):
@@ -347,6 +363,15 @@ class Engine:
                 events=[dict(e, day=(e["t_h"] - self.t0) / 24) for e in t.events[-60:]][::-1],
                 truth=dict(health=[100 * (1 - float(v)) for v in truth["damage"]], hotspot=num(truth["hotspot"]))
                 if truth else None)
+
+    def update_since(self, version, day):
+        """Snapshot plus the history rows a viewer has not seen yet."""
+        with self.lock:
+            snap = self.snapshot()
+            if snap["version"] != version:
+                day, snap["reset"] = -1.0, True
+            snap["history"] = [r for r in self.history if r["d"] > day]
+            return snap, snap["version"], snap["history"][-1]["d"] if snap["history"] else day
 
     def records(self):
         with self.lock:

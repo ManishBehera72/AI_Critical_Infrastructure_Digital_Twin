@@ -5,3 +5,5 @@ venv/
 .pytest_cache/
 node_modules/
 data/*.db*
+web/dist-browser/
+.vercel/

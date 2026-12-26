@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { api } from './api.js'
+import { api, subscribe, IN_BROWSER } from './api.js'
 import { Chart, line, band, useTheme } from './Chart.jsx'
 import Transformer from './Transformer.jsx'
 import { Chip, Tiles, Diagnosis, Recommendation, Sensors, Events, TestBench, WhatIf, Performance, Records, Controls } from './panels.jsx'
@@ -9,24 +9,18 @@ import './style.css'
 const RANK = ['good', 'warning', 'serious', 'critical']
 
 function useLive() {
-  const [snap, setSnap] = useState(null), [online, setOnline] = useState(true)
+  const [snap, setSnap] = useState(null), [online, setOnline] = useState(true), [boot, setBoot] = useState('Connecting to the twin…')
   const hist = useRef([])
-  useEffect(() => {
-    let sock, timer, stop = false
-    const open = () => {
-      sock = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws`)
-      sock.onmessage = (m) => {
-        const s = JSON.parse(m.data)
-        if (s.reset) hist.current = []
-        if (s.history.length) hist.current = [...hist.current, ...s.history]
-        setOnline(true); setSnap(s)
-      }
-      sock.onclose = () => { setOnline(false); if (!stop) timer = setTimeout(open, 1500) }
-    }
-    open()
-    return () => { stop = true; clearTimeout(timer); sock.close() }
-  }, [])
-  return [snap, hist.current, online]
+  useEffect(() => subscribe((e) => {
+    if (e.snap) {
+      const s = e.snap
+      if (s.reset) hist.current = []
+      if (s.history.length) hist.current = [...hist.current, ...s.history]
+      setOnline(true); setSnap(s)
+    } else if (e.offline) { setOnline(false); setBoot('Cannot reach the twin server. Retrying…') }
+    else setBoot(e.status ?? `The twin could not start: ${e.failed}. Reload the page to try again.`)
+  }), [])
+  return [snap, hist.current, online, boot]
 }
 
 function Live({ snap, hist, meta }) {
@@ -67,10 +61,10 @@ function Live({ snap, hist, meta }) {
 }
 
 function App() {
-  const [snap, hist, online] = useLive()
+  const [snap, hist, online, boot] = useLive()
   const [meta, setMeta] = useState(null), [tab, setTab] = useState('Live')
   useEffect(() => { api('meta').then(setMeta) }, [])
-  if (!snap || !meta) return <p className="boot">{online ? 'Connecting to the twin…' : 'Cannot reach the twin server. Retrying…'}</p>
+  if (!snap || !meta) return <div className="boot"><h1>Transformer Digital Twin</h1><p role="status">{boot}</p></div>
   const worst = RANK[Math.max(...snap.components.map((c) => RANK.indexOf(c.level)))]
   return <>
     <header>
@@ -82,6 +76,7 @@ function App() {
     <main>
       {!online && <p className="banner lv-warning">▲ Connection lost. Showing the last known state.</p>}
       {snap.finished && <p className="banner lv-critical">■ {snap.finished}</p>}
+      {IN_BROWSER && tab === 'Records' && <p className="muted">This twin runs privately in your browser. Reloading the page clears its records.</p>}
       {tab === 'Live' && <Live snap={snap} hist={hist} meta={meta} />}
       {tab === 'What-if' && <WhatIf snap={snap} meta={meta} />}
       {tab === 'Performance' && <Performance />}

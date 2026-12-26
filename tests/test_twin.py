@@ -7,8 +7,10 @@ import pytest
 
 from twin import pipeline, planner, whatif
 from twin.asset import COMPONENTS, SENSOR_NAMES
-from twin.pipeline import FastForest, Model, Twin, fit_forest
+from twin.pipeline import MODEL_DIR, Model, Twin
 from twin.plant import Plant, run
+from twin.train import fit_forest
+from twin.trees import DiagnosisScorer, IsolationScorer
 from twin.whatif import Scenario, simulate
 
 MODEL = Model()
@@ -156,8 +158,16 @@ def test_pipeline_cannot_reach_ground_truth():
     assert set(vars(Plant(1).step())) == {"t_h", "context", "sensors"}
 
 
-def test_fast_forest_matches_sklearn():
+def test_tree_scorers_match_the_training_libraries():
+    import xgboost as xgb
     f = fit_forest(MODEL.healthy_z)
-    x = np.random.default_rng(0).normal(0, 2, (50, len(SENSOR_NAMES)))
-    fast = FastForest(f)
+    x = np.random.default_rng(0).normal(0, 4, (300, len(SENSOR_NAMES)))
+    fast = IsolationScorer(IsolationScorer.export(f))
     assert np.allclose([fast.score(v) for v in x], -f.score_samples(x))
+    assert np.allclose([MODEL.forest.score(v) for v in x], -f.score_samples(x))     # the shipped arrays
+    b = xgb.Booster()
+    b.load_model(MODEL_DIR / "diagnosis.json")
+    y = np.c_[x * 3, np.random.default_rng(1).uniform(0, 1.5, (300, 4))].astype(np.float32)
+    y[::3, 2] = y[::5, 7] = np.nan
+    d = DiagnosisScorer((MODEL_DIR / "diagnosis.json").read_text())
+    assert np.allclose([d.predict(v) for v in y], b.inplace_predict(y), atol=1e-5)

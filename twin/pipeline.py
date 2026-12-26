@@ -15,7 +15,8 @@ import numpy as np
 
 from . import physics
 from .asset import (COMPONENTS, CONTEXT, CONTEXT_RANGE, DT_H, FAILURE_MODES, SENSOR_NAMES, SENSORS,
-                    dependency_graph)
+                    EDGES)
+from .trees import DiagnosisScorer, IsolationScorer
 
 MODEL_DIR = Path(__file__).resolve().parent.parent / "models"
 NC, NS = len(COMPONENTS), len(SENSOR_NAMES)
@@ -34,18 +35,14 @@ class Model:
     def __init__(self, directory=MODEL_DIR):
         z = np.load(Path(directory) / "model.npz", allow_pickle=False)
         for k in z.files:
-            setattr(self, k, z[k])
+            if not k.startswith("forest_"):
+                setattr(self, k, z[k])
         self.meta = json.loads((Path(directory) / "meta.json").read_text())
         self.score_thr, self.forest_thr = self.meta["score_thr"], self.meta["forest_thr"]
         self.consistency_thr = self.meta["consistency_thr"]
-        self._forest = self._xgb = None
-        self.directory = Path(directory)
-
-    @property
-    def forest(self):
-        if self._forest is None:            # refitted from stored healthy residuals; seeded, ~0.2 s
-            self._forest = FastForest(fit_forest(self.healthy_z))
-        return self._forest
+        self.forest = IsolationScorer(z)
+        trees = Path(directory) / "diagnosis.json"          # absent only during the first training
+        self.classifier = DiagnosisScorer(trees.read_text()) if trees.is_file() else None
 
     def spread(self, mod):
         """Healthy residual spread, relative to its average, for this operating context.
@@ -53,57 +50,6 @@ class Model:
         The baseline is less exact when the asset runs hot, so tolerance widens there.
         """
         return np.exp(.5 * np.clip(mod @ self.G, -1.5, 5))
-
-    @property
-    def classifier(self):
-        if self._xgb is None:
-            import xgboost as xgb
-            self._xgb = xgb.Booster({"nthread": 1})
-            self._xgb.load_model(self.directory / "diagnosis.json")
-        return self._xgb
-
-
-def fit_forest(z):
-    from sklearn.ensemble import IsolationForest
-    return IsolationForest(n_estimators=64, max_samples=256, random_state=0).fit(z)
-
-
-class FastForest:
-    """Scores one sample against a fitted scikit-learn Isolation Forest, ~50x faster.
-
-    Same trees and same score as `score_samples` (covered by a test); it only
-    skips the per-call overhead that matters in a streaming loop.
-    """
-
-    def __init__(self, forest):
-        from sklearn.ensemble._iforest import _average_path_length
-        trees = [e.tree_ for e in forest.estimators_]
-        n = max(t.node_count for t in trees)
-        k = len(trees)
-        self.feat, self.kids = np.zeros((k, n), int), np.zeros((k, n, 2), int)
-        self.thr, self.depth = np.full((k, n), np.inf), np.zeros((k, n))
-        for i, t in enumerate(trees):
-            leaf = t.children_left < 0
-            ids = np.arange(t.node_count)
-            m = t.node_count
-            self.feat[i, :m] = np.where(leaf, 0, t.feature)
-            self.thr[i, :m] = np.where(leaf, np.inf, t.threshold)
-            self.kids[i, :m, 0] = np.where(leaf, ids, t.children_left)
-            self.kids[i, :m, 1] = np.where(leaf, ids, t.children_right)
-            for a in ids[~leaf]:
-                self.depth[i, [t.children_left[a], t.children_right[a]]] = self.depth[i, a] + 1
-            self.depth[i, :m] += np.where(leaf, _average_path_length(t.n_node_samples), 0)
-        self.levels = max(t.max_depth for t in trees)
-        self.norm = k * _average_path_length([forest.max_samples_])[0]
-        self.rows = np.arange(k)
-
-    def score(self, x):
-        x = np.asarray(x, np.float32)
-        node = np.zeros(len(self.rows), int)
-        for _ in range(self.levels):
-            right = x[self.feat[self.rows, node]] > self.thr[self.rows, node]
-            node = self.kids[self.rows, node, right.astype(int)]
-        return 2 ** (-self.depth[self.rows, node].sum() / self.norm)
 
 
 def fingerprint_terms(W, mod):
@@ -432,8 +378,8 @@ class Twin:
         self.p_filter = p_f
         self.p_xgb = None
         if self.use_classifier:
-            f = np.concatenate([np.where(ok, self.z, np.nan), self.mod[1:]])[None].astype(np.float32)
-            self.p_xgb = self.m.classifier.inplace_predict(f)[0]
+            f = np.concatenate([np.where(ok, self.z, np.nan), self.mod[1:]])
+            self.p_xgb = self.m.classifier.predict(f)
             p = np.sqrt(p_f * (self.p_xgb + 1e-3))
             p /= p.sum()
         else:
@@ -515,16 +461,9 @@ class Twin:
 
     def causal_paths(self):
         """Trace damaged components back to upstream components that also show damage."""
-        g, out = dependency_graph(), []
         bad = {c for c, f in zip(COMPONENTS, self.degrading()) if f}
-        for c in bad:
-            for u in g.predecessors(c):
-                if u in bad:
-                    out.append(dict(cause=u, effect=c, mechanism=g[u][c]["mechanism"], observed=True))
-            for v in g.successors(c):
-                if v not in bad:
-                    out.append(dict(cause=c, effect=v, mechanism=g[c][v]["mechanism"], observed=False))
-        return out
+        return [dict(cause=a, effect=b, mechanism=why, observed=b in bad)
+                for a, b, why in EDGES if a in bad]
 
     def confidence(self):
         """1 = all signals usable and consistent."""

@@ -92,19 +92,7 @@ def create_app(db=None):
 
     @app.post("/api/control")
     def control(c: Control):
-        if c.action == "start":
-            engine.running = not engine.finished
-        elif c.action == "pause":
-            engine.running = False
-        elif c.action == "step":
-            for _ in range(4):
-                engine.tick()
-        elif c.action == "speed":
-            engine.speed = c.speed or engine.speed
-        elif c.action == "reset":
-            engine.reset(c.scenario, c.seed)
-        else:
-            engine.load_replay(c.file)
+        engine.control(**c.model_dump())
         return engine.snapshot()
 
     @app.post("/api/replay")
@@ -160,14 +148,7 @@ def create_app(db=None):
         version, last_day = None, -1.0
         try:
             while True:
-                snap = await asyncio.to_thread(engine.snapshot)
-                if snap["version"] != version:
-                    version, last_day = snap["version"], -1.0
-                    snap["reset"] = True
-                rows = [r for r in list(engine.history) if r["d"] > last_day]
-                if rows:
-                    last_day = rows[-1]["d"]
-                snap["history"] = rows
+                snap, version, last_day = await asyncio.to_thread(engine.update_since, version, last_day)
                 await sock.send_text(json.dumps(snap, allow_nan=False))
                 await asyncio.sleep(.25)
         except (WebSocketDisconnect, RuntimeError):

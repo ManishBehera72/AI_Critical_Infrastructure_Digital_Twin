@@ -11,8 +11,9 @@ import numpy as np
 
 from .asset import COMPONENTS, SENSOR_NAMES
 from .physics import N_MOD, NominalModel
-from .pipeline import CLASSES, EMA_A, MODEL_DIR, Model, Twin, _median3, fingerprint_terms, fit_damage, fit_forest
+from .pipeline import CLASSES, EMA_A, MODEL_DIR, Model, Twin, _median3, fingerprint_terms, fit_damage
 from .plant import Plant, run
+from .trees import IsolationScorer
 
 COMMISSION_DAYS = 21
 NC, NS = len(COMPONENTS), len(SENSOR_NAMES)
@@ -96,6 +97,11 @@ def fit_spread(mod, e):
     return G
 
 
+def fit_forest(z):
+    from sklearn.ensemble import IsolationForest
+    return IsolationForest(n_estimators=64, max_samples=256, random_state=0).fit(z)
+
+
 def save(**arrays):
     np.savez_compressed(MODEL_DIR / "model.npz", **arrays)
 
@@ -114,7 +120,7 @@ def main():
         noise = np.median([np.sqrt(np.mean(np.diff(f[1], n=2, axis=0) ** 2, 0) / 6) for f in fleet], 0)
         a = dict(mu=mu, sd=sd, B=B, noise=noise, sigma=noise, sigma_e=noise, inflation=np.ones(NS),
                  W=np.zeros((2, NC, N_MOD, NS)), G=np.zeros((N_MOD, NS)), healthy_z=np.zeros((300, NS)), damage_floor=np.full(NC, .03),
-                 gain_spread=np.full(NS, .15))
+                 gain_spread=np.full(NS, .15), **IsolationScorer.export(fit_forest(np.zeros((300, NS)))))
         meta = dict(score_thr=1., forest_thr=1., consistency_thr=1e9, commission_ridge=.3)
         (MODEL_DIR / "meta.json").write_text(json.dumps(meta))
         save(**a)
@@ -154,7 +160,9 @@ def main():
         # 4. Thresholds
         score = np.sqrt((z0 ** 2).mean(1))
         meta["score_thr"] = float(np.quantile(score, .995))
-        meta["forest_thr"] = float(np.quantile(-fit_forest(a["healthy_z"]).score_samples(z0), .998))
+        forest = fit_forest(a["healthy_z"])
+        a.update(IsolationScorer.export(forest))
+        meta["forest_thr"] = float(np.quantile(-forest.score_samples(z0), .998))
         one = np.ones((1, NS))
         var = lambda mod: (a["sigma_e"] * np.exp(.5 * np.clip(mod @ a["G"], -1.5, 5))) ** 2
         chis = [fit_damage(fingerprint_terms(a["W"], M[i]), E[i], var(M[i]), one, a["gain_spread"])[1][0] for i in range(0, len(E), 11)]

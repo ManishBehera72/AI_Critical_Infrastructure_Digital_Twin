@@ -4,8 +4,6 @@ Asset: a 5 MVA, 33/11 kV oil-cooled distribution transformer with fan cooling
 (simulated). This is design knowledge an owner would really have; nothing here
 comes from the simulator's hidden state.
 """
-import networkx as nx
-
 DT_H = 0.25                 # one tick = 15 minutes of asset time
 TICKS_PER_DAY = int(24 / DT_H)
 
@@ -59,15 +57,6 @@ EDGES = [
     ("winding", "insulation", "a hotter winding doubles paper ageing every 6 °C"),
     ("core", "winding", "a loose core shakes the winding"),
 ]
-
-
-def dependency_graph() -> nx.DiGraph:
-    g = nx.DiGraph()
-    g.add_nodes_from(COMPONENTS)
-    for a, b, why in EDGES:
-        g.add_edge(a, b, mechanism=why)
-    return g
-
 
 # ILLUSTRATIVE planning assumptions in ₹ lakh - replace with the owner's figures.
 COSTS = {
