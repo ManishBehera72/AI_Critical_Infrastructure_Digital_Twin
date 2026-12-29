@@ -1,0 +1,1447 @@
+{
+ "run_id": "28b34ab3f8e2",
+ "asset_id": "transformer-5mva-33-11kv",
+ "timestamp": "2026-12-28T05:53:00.664800+00:00",
+ "telemetry": {
+  "t_h": 557.0,
+  "context": {
+   "load": 0.46373123920556764,
+   "voltage": 1.024727700542673,
+   "ambient": 22.54043881847565,
+   "humidity": 71.8900380754377,
+   "rain": 0.0,
+   "wind": 2.9945746220857727
+  },
+  "sensors": {
+   "top_oil": {
+    "value": 48.400000000000006,
+    "expected": 47.6131691758446,
+    "unit": "\u00b0C",
+    "status": "ok",
+    "reliable": true
+   },
+   "bottom_oil": {
+    "value": 37.1,
+    "expected": 36.37399710720309,
+    "unit": "\u00b0C",
+    "status": "ok",
+    "reliable": true
+   },
+   "fan_current": {
+    "value": 1.07,
+    "expected": 1.0137423917629051,
+    "unit": "A",
+    "status": "ok",
+    "reliable": true
+   },
+   "oil_level": {
+    "value": 70.9,
+    "expected": 71.40715732281664,
+    "unit": "%",
+    "status": "ok",
+    "reliable": true
+   },
+   "moisture": {
+    "value": 13.4,
+    "expected": 12.568024047219906,
+    "unit": "ppm",
+    "status": "ok",
+    "reliable": true
+   },
+   "winding_temp": {
+    "value": 56.2,
+    "expected": 51.92469722128231,
+    "unit": "\u00b0C",
+    "status": "ok",
+    "reliable": true
+   },
+   "h2": {
+    "value": 26.400000000000002,
+    "expected": 27.997366748194125,
+    "unit": "ppm",
+    "status": "ok",
+    "reliable": true
+   },
+   "c2h2": {
+    "value": 1.28,
+    "expected": 1.219165445514874,
+    "unit": "ppm",
+    "status": "ok",
+    "reliable": true
+   },
+   "co": {
+    "value": 327.0,
+    "expected": 325.52207213476686,
+    "unit": "ppm",
+    "status": "ok",
+    "reliable": true
+   },
+   "vibration": {
+    "value": 2.39,
+    "expected": 2.3601160444645823,
+    "unit": "mm/s",
+    "status": "ok",
+    "reliable": true
+   },
+   "vib_harm": {
+    "value": 0.16,
+    "expected": 0.1554390820298875,
+    "unit": "ratio",
+    "status": "ok",
+    "reliable": true
+   },
+   "acoustic": {
+    "value": 58.900000000000006,
+    "expected": 58.94311415176964,
+    "unit": "dB",
+    "status": "ok",
+    "reliable": true
+   }
+  },
+  "invalid_context": [],
+  "phases": {
+   "phase_names": [
+    "A",
+    "B",
+    "C"
+   ],
+   "currents_a": [
+    97.2,
+    170.2,
+    97.2
+   ],
+   "voltages_v": [
+    6264.0,
+    6180.9,
+    6264.0
+   ],
+   "load_pu": 0.463,
+   "factors": [
+    0.8,
+    1.4,
+    0.8
+   ],
+   "imbalance_pct": 40.0,
+   "negative_sequence_pct": 20.0,
+   "affected_phase": "B",
+   "severity": "critical"
+  }
+ },
+ "twin_state": {
+  "t_h": 557.0,
+  "alert": null,
+  "score": 1.491571434529912,
+  "confidence": 0.85,
+  "hotspot_c": 52.05418439631845,
+  "top_oil_c": 47.704208806775156,
+  "health": {
+   "cooling": 98.73470058670192,
+   "oil": 99.7814057721438,
+   "winding": 99.40273115190408,
+   "insulation": 99.57361852510662,
+   "core": 99.7297771477384
+  },
+  "damage": {
+   "cooling": 0.012652994132980804,
+   "oil": 0.0021859422785620508,
+   "winding": 0.005972688480959178,
+   "insulation": 0.004263814748933782,
+   "core": 0.002702228522615941
+  },
+  "damage_sd": {
+   "cooling": 0.009329510128418433,
+   "oil": 0.004635173119096418,
+   "winding": 0.005674195423019508,
+   "insulation": 0.006089817343717464,
+   "core": 0.004732131134765226
+  },
+  "level": {
+   "cooling": "good",
+   "oil": "good",
+   "winding": "good",
+   "insulation": "good",
+   "core": "good"
+  },
+  "degrading": [],
+  "probs": {
+   "normal": 0.9929984948691251,
+   "cooling": 0.0022822484879263423,
+   "oil": 0.0013807010967439432,
+   "winding": 0.0012654064253525901,
+   "insulation": 0.001029879186010251,
+   "core": 0.001043269934841894
+  },
+  "sensor_state": {
+   "top_oil": {
+    "status": "ok",
+    "since": null
+   },
+   "bottom_oil": {
+    "status": "ok",
+    "since": null
+   },
+   "fan_current": {
+    "status": "ok",
+    "since": null
+   },
+   "oil_level": {
+    "status": "ok",
+    "since": null
+   },
+   "moisture": {
+    "status": "ok",
+    "since": null
+   },
+   "winding_temp": {
+    "status": "ok",
+    "since": null
+   },
+   "h2": {
+    "status": "ok",
+    "since": null
+   },
+   "c2h2": {
+    "status": "ok",
+    "since": null
+   },
+   "co": {
+    "status": "ok",
+    "since": null
+   },
+   "vibration": {
+    "status": "ok",
+    "since": null
+   },
+   "vib_harm": {
+    "status": "ok",
+    "since": null
+   },
+   "acoustic": {
+    "status": "ok",
+    "since": null
+   }
+  },
+  "causal_paths": []
+ },
+ "diagnosis_result": {
+  "agent": "diagnosis",
+  "status": "completed",
+  "fault_detected": true,
+  "fault_type": "Phase imbalance",
+  "affected_component": "winding",
+  "severity": "critical",
+  "confidence": 0.85,
+  "evidence": [
+   "Phase currents A/B/C: 97.2 / 170.2 / 97.2 A; phase B is highest (170.2 A)",
+   "Current unbalance 40.0% of the mean phase current; negative-sequence ratio 20.0%",
+   "Guides: above 2% needs attention, above 5% is significant, above 15% is severe"
+  ],
+  "sensor_reliability": {
+   "top_oil": {
+    "status": "ok",
+    "reliable": true
+   },
+   "bottom_oil": {
+    "status": "ok",
+    "reliable": true
+   },
+   "fan_current": {
+    "status": "ok",
+    "reliable": true
+   },
+   "oil_level": {
+    "status": "ok",
+    "reliable": true
+   },
+   "moisture": {
+    "status": "ok",
+    "reliable": true
+   },
+   "winding_temp": {
+    "status": "ok",
+    "reliable": true
+   },
+   "h2": {
+    "status": "ok",
+    "reliable": true
+   },
+   "c2h2": {
+    "status": "ok",
+    "reliable": true
+   },
+   "co": {
+    "status": "ok",
+    "reliable": true
+   },
+   "vibration": {
+    "status": "ok",
+    "reliable": true
+   },
+   "vib_harm": {
+    "status": "ok",
+    "reliable": true
+   },
+   "acoustic": {
+    "status": "ok",
+    "reliable": true
+   }
+  },
+  "limitations": [
+   "Covers the five modelled component faults (cooling, oil, winding, insulation, core), phase imbalance and the five sensor fault modes; other sudden electrical events are not modelled.",
+   "Phase diagnosis uses per-phase current measurements and the three-phase load-sharing model; confidence reflects the twin's data quality."
+  ],
+  "category": "phase_imbalance",
+  "sensor_faults": [],
+  "affected_phase": "B",
+  "phase_unbalance_pct": 40.0,
+  "negative_sequence_pct": 20.0,
+  "phase_currents_a": [
+   97.2,
+   170.2,
+   97.2
+  ],
+  "phase_voltages_v": [
+   6264.0,
+   6180.9,
+   6264.0
+  ]
+ },
+ "prediction_result": {
+  "agent": "prediction",
+  "status": "completed",
+  "failure_risk": {
+   "7d": 0.0,
+   "14d": 0.0,
+   "30d": 0.0,
+   "by_component_30d": {
+    "cooling": 0.0,
+    "oil": 0.0,
+    "winding": 0.0,
+    "insulation": 0.0,
+    "core": 0.0
+   }
+  },
+  "prediction_horizon": "7, 14 and 30 days ahead; full-life RUL distribution",
+  "rul_estimate": 365.0,
+  "rul_range": [
+   365.0,
+   365.0
+  ],
+  "degradation_trend": {
+   "cooling": {
+    "health_pct": 98.73,
+    "damage": 0.0127,
+    "degrading": false,
+    "growth_rate_per_1000h": 0.0626,
+    "rul_days": {
+     "p10": 365.0,
+     "p50": 365.0,
+     "p90": 365.0
+    },
+    "p_fail_30d": 0.0
+   },
+   "oil": {
+    "health_pct": 99.78,
+    "damage": 0.0022,
+    "degrading": false,
+    "growth_rate_per_1000h": 0.0374,
+    "rul_days": {
+     "p10": 365.0,
+     "p50": 365.0,
+     "p90": 365.0
+    },
+    "p_fail_30d": 0.0
+   },
+   "winding": {
+    "health_pct": 99.4,
+    "damage": 0.006,
+    "degrading": false,
+    "growth_rate_per_1000h": 0.0491,
+    "rul_days": {
+     "p10": 365.0,
+     "p50": 365.0,
+     "p90": 365.0
+    },
+    "p_fail_30d": 0.0
+   },
+   "insulation": {
+    "health_pct": 99.57,
+    "damage": 0.0043,
+    "degrading": false,
+    "growth_rate_per_1000h": 0.0131,
+    "rul_days": {
+     "p10": 365.0,
+     "p50": 365.0,
+     "p90": 365.0
+    },
+    "p_fail_30d": 0.0
+   },
+   "core": {
+    "health_pct": 99.73,
+    "damage": 0.0027,
+    "degrading": false,
+    "growth_rate_per_1000h": 0.0371,
+    "rul_days": {
+     "p10": 365.0,
+     "p50": 365.0,
+     "p90": 365.0
+    },
+    "p_fail_30d": 0.0
+   }
+  },
+  "contributing_factors": [
+   "Operating context: load 0.46 pu, ambient 22.5 C",
+   "Diagnosis: Phase imbalance (phase_imbalance)"
+  ],
+  "model_version": "existing twin model (model.npz + diagnosis.json); trained units {'baseline': 60, 'healthy': 80, 'degradation': 100}; train seeds 1000-1059, 1100-1139, 1200-1239, 2000-2099",
+  "limitations": [
+   "RUL is capped at 365 days and assumes the present daily load and weather profile continues.",
+   "Predictions use only the twin belief (readings and context); ground-truth damage and failure times are never inputs.",
+   "No degradation is currently detected; the forecast reflects normal ageing only."
+  ],
+  "confidence": 0.85,
+  "highest_risk_component": "cooling"
+ },
+ "simulation_results": {
+  "agent": "simulation",
+  "status": "completed",
+  "scenario_id": "whatif-28b34ab3f8e2",
+  "baseline_results": {
+   "name": "Continue as now",
+   "parameters": {
+    "name": "Continue as now",
+    "load_mult": 1.0,
+    "ambient_offset": 0.0,
+    "heavy_rain": false,
+    "extra_damage": {},
+    "maintain": null,
+    "maintain_day": 0.0,
+    "horizon_days": 30.0,
+    "phase_factors": [
+     0.8,
+     1.4,
+     0.8
+    ]
+   },
+   "p_fail": 0.0,
+   "rul_days": {
+    "p10": 365.0,
+    "p50": 365.0,
+    "p90": 365.0
+   },
+   "end_health": {
+    "cooling": 98.49,
+    "oil": 99.48,
+    "winding": 98.76,
+    "insulation": 99.22,
+    "core": 99.06
+   },
+   "weakest_component": "cooling",
+   "peak_hotspot_c": 85.51,
+   "equivalent_ageing_days": 1.82
+  },
+  "alternative_results": [
+   {
+    "name": "Rebalance phase distribution",
+    "parameters": {
+     "name": "Rebalance phase distribution",
+     "load_mult": 1.0,
+     "ambient_offset": 0.0,
+     "heavy_rain": false,
+     "extra_damage": {},
+     "maintain": null,
+     "maintain_day": 0.0,
+     "horizon_days": 30.0,
+     "phase_factors": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "p_fail": 0.0,
+    "rul_days": {
+     "p10": 365.0,
+     "p50": 365.0,
+     "p90": 365.0
+    },
+    "end_health": {
+     "cooling": 98.51,
+     "oil": 99.5,
+     "winding": 98.91,
+     "insulation": 99.24,
+     "core": 99.21
+    },
+    "weakest_component": "cooling",
+    "peak_hotspot_c": 74.01,
+    "equivalent_ageing_days": 0.64
+   },
+   {
+    "name": "Rebalance and reduce load to 85%",
+    "parameters": {
+     "name": "Rebalance and reduce load to 85%",
+     "load_mult": 0.85,
+     "ambient_offset": 0.0,
+     "heavy_rain": false,
+     "extra_damage": {},
+     "maintain": null,
+     "maintain_day": 0.0,
+     "horizon_days": 30.0,
+     "phase_factors": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "p_fail": 0.0,
+    "rul_days": {
+     "p10": 365.0,
+     "p50": 365.0,
+     "p90": 365.0
+    },
+    "end_health": {
+     "cooling": 98.55,
+     "oil": 99.56,
+     "winding": 99.0,
+     "insulation": 99.24,
+     "core": 99.25
+    },
+    "weakest_component": "cooling",
+    "peak_hotspot_c": 66.44,
+    "equivalent_ageing_days": 0.31
+   },
+   {
+    "name": "Reduce load to 70% (imbalance unchanged)",
+    "parameters": {
+     "name": "Reduce load to 70% (imbalance unchanged)",
+     "load_mult": 0.7,
+     "ambient_offset": 0.0,
+     "heavy_rain": false,
+     "extra_damage": {},
+     "maintain": null,
+     "maintain_day": 0.0,
+     "horizon_days": 30.0,
+     "phase_factors": null
+    },
+    "p_fail": 0.0,
+    "rul_days": {
+     "p10": 365.0,
+     "p50": 365.0,
+     "p90": 365.0
+    },
+    "end_health": {
+     "cooling": 98.58,
+     "oil": 99.62,
+     "winding": 99.07,
+     "insulation": 99.24,
+     "core": 99.28
+    },
+    "weakest_component": "cooling",
+    "peak_hotspot_c": 58.87,
+    "equivalent_ageing_days": 0.15
+   },
+   {
+    "name": "Increase load by 25% (imbalance unchanged)",
+    "parameters": {
+     "name": "Increase load by 25% (imbalance unchanged)",
+     "load_mult": 1.25,
+     "ambient_offset": 0.0,
+     "heavy_rain": false,
+     "extra_damage": {},
+     "maintain": null,
+     "maintain_day": 0.0,
+     "horizon_days": 30.0,
+     "phase_factors": null
+    },
+    "p_fail": 0.0,
+    "rul_days": {
+     "p10": 365.0,
+     "p50": 365.0,
+     "p90": 365.0
+    },
+    "end_health": {
+     "cooling": 98.4,
+     "oil": 99.37,
+     "winding": 98.72,
+     "insulation": 99.21,
+     "core": 99.12
+    },
+    "weakest_component": "cooling",
+    "peak_hotspot_c": 87.34,
+    "equivalent_ageing_days": 2.32
+   },
+   {
+    "name": "Ambient temperature +5 C",
+    "parameters": {
+     "name": "Ambient temperature +5 C",
+     "load_mult": 1.0,
+     "ambient_offset": 5.0,
+     "heavy_rain": false,
+     "extra_damage": {},
+     "maintain": null,
+     "maintain_day": 0.0,
+     "horizon_days": 30.0,
+     "phase_factors": null
+    },
+    "p_fail": 0.0,
+    "rul_days": {
+     "p10": 365.0,
+     "p50": 365.0,
+     "p90": 365.0
+    },
+    "end_health": {
+     "cooling": 98.45,
+     "oil": 99.43,
+     "winding": 98.85,
+     "insulation": 99.23,
+     "core": 99.21
+    },
+    "weakest_component": "cooling",
+    "peak_hotspot_c": 76.94,
+    "equivalent_ageing_days": 0.94
+   }
+  ],
+  "comparison": {
+   "target_component": "winding",
+   "baseline_p_fail": 0.0,
+   "alternatives": [
+    {
+     "name": "Rebalance phase distribution",
+     "delta_p_fail": 0.0,
+     "delta_rul_days": 0.0,
+     "delta_target_health": 0.15,
+     "lowers_failure_risk": false
+    },
+    {
+     "name": "Rebalance and reduce load to 85%",
+     "delta_p_fail": 0.0,
+     "delta_rul_days": 0.0,
+     "delta_target_health": 0.24,
+     "lowers_failure_risk": false
+    },
+    {
+     "name": "Reduce load to 70% (imbalance unchanged)",
+     "delta_p_fail": 0.0,
+     "delta_rul_days": 0.0,
+     "delta_target_health": 0.31,
+     "lowers_failure_risk": false
+    },
+    {
+     "name": "Increase load by 25% (imbalance unchanged)",
+     "delta_p_fail": 0.0,
+     "delta_rul_days": 0.0,
+     "delta_target_health": -0.04,
+     "lowers_failure_risk": false
+    },
+    {
+     "name": "Ambient temperature +5 C",
+     "delta_p_fail": 0.0,
+     "delta_rul_days": 0.0,
+     "delta_target_health": 0.09,
+     "lowers_failure_risk": false
+    }
+   ],
+   "best_by_failure_risk": "Rebalance phase distribution",
+   "best_by_target_health": "Reduce load to 70% (imbalance unchanged)",
+   "load_reduction_supported": true,
+   "phase_imbalance_supported": true,
+   "phase_rebalance_supported": true
+  },
+  "execution_time_ms": 1448.9,
+  "limitations": [
+   "Simulations run on sampled copies of the twin belief (existing what-if engine); the live twin is untouched.",
+   "Phase imbalance is modelled as extra winding hot-spot and losses on the most loaded phase through the existing nominal thermal model.",
+   "Monte Carlo results are model estimates, not measurements."
+  ]
+ },
+ "maintenance_result": {
+  "agent": "maintenance",
+  "status": "completed",
+  "recommended_action": "Investigate phase imbalance",
+  "priority": "high",
+  "reasoning": [
+   "All signals match the behaviour expected for this load and weather",
+   "Failure probability in 30 days is 0%",
+   "Diagnosis: Phase imbalance (category phase_imbalance, confidence 0.85)",
+   "Simulation: 'Rebalance phase distribution' changes 30-day failure probability by +0.00% and target health by +0.1 points versus continuing as now",
+   "Diagnosis confirms phase imbalance; redistribute single-phase loads across phases A, B and C to lower the hottest-phase current and winding hot spot. This is an electrical measurement finding, not confirmed winding damage."
+  ],
+  "diagnostic_evidence": {
+   "fault_type": "Phase imbalance",
+   "category": "phase_imbalance",
+   "affected_component": "winding",
+   "severity": "critical",
+   "confidence": 0.85,
+   "evidence": [
+    "Phase currents A/B/C: 97.2 / 170.2 / 97.2 A; phase B is highest (170.2 A)",
+    "Current unbalance 40.0% of the mean phase current; negative-sequence ratio 20.0%",
+    "Guides: above 2% needs attention, above 5% is significant, above 15% is severe"
+   ]
+  },
+  "prediction_evidence": {
+   "failure_risk_30d": 0.0,
+   "rul_estimate": 365.0,
+   "rul_range": [
+    365.0,
+    365.0
+   ],
+   "highest_risk_component": "cooling",
+   "contributing_factors": [
+    "Operating context: load 0.46 pu, ambient 22.5 C",
+    "Diagnosis: Phase imbalance (phase_imbalance)"
+   ]
+  },
+  "simulation_evidence": {
+   "target_component": "winding",
+   "baseline_p_fail": 0.0,
+   "alternatives": [
+    {
+     "name": "Rebalance phase distribution",
+     "delta_p_fail": 0.0,
+     "delta_rul_days": 0.0,
+     "delta_target_health": 0.15,
+     "lowers_failure_risk": false
+    },
+    {
+     "name": "Rebalance and reduce load to 85%",
+     "delta_p_fail": 0.0,
+     "delta_rul_days": 0.0,
+     "delta_target_health": 0.24,
+     "lowers_failure_risk": false
+    },
+    {
+     "name": "Reduce load to 70% (imbalance unchanged)",
+     "delta_p_fail": 0.0,
+     "delta_rul_days": 0.0,
+     "delta_target_health": 0.31,
+     "lowers_failure_risk": false
+    },
+    {
+     "name": "Increase load by 25% (imbalance unchanged)",
+     "delta_p_fail": 0.0,
+     "delta_rul_days": 0.0,
+     "delta_target_health": -0.04,
+     "lowers_failure_risk": false
+    },
+    {
+     "name": "Ambient temperature +5 C",
+     "delta_p_fail": 0.0,
+     "delta_rul_days": 0.0,
+     "delta_target_health": 0.09,
+     "lowers_failure_risk": false
+    }
+   ],
+   "best_by_failure_risk": "Rebalance phase distribution"
+  },
+  "expected_benefit": "Rebalancing phases lowers the hottest-phase current and winding hot spot; the simulation agent compares rebalancing against load reduction.",
+  "review_status": "pending",
+  "action_code": "continue",
+  "title": "Continue normal operation",
+  "component": null,
+  "suggested_plan": {
+   "day": null,
+   "load": 1.0,
+   "expected": null,
+   "do_nothing": null
+  },
+  "options": [],
+  "assessment": {
+   "confirmed_fault": true,
+   "suspected_fault": false,
+   "predicted_future_risk": false,
+   "simulation_only": true,
+   "evidence_class": "confirmed_fault"
+  },
+  "approval_required": true,
+  "executed": false,
+  "limitations": [
+   "This agent only recommends; it does not execute maintenance or change operating conditions. An engineer must approve, reject or modify the plan.",
+   "Cost figures are utility order-of-magnitude estimates in twin/asset.py and must be replaced with the owner's figures."
+  ]
+ },
+ "agent_status": {
+  "diagnosis": "completed",
+  "prediction": "completed",
+  "simulation": "completed",
+  "maintenance": "completed"
+ },
+ "execution_log": [
+  {
+   "agent": "diagnosis",
+   "task": "Diagnose the current transformer condition",
+   "status": "completed",
+   "inputs": {
+    "run_id": "28b34ab3f8e2",
+    "t_h": 557.0,
+    "references": [
+     "telemetry",
+     "twin_state",
+     "phases"
+    ]
+   },
+   "output": {
+    "agent": "diagnosis",
+    "status": "completed",
+    "fault_detected": true,
+    "fault_type": "Phase imbalance",
+    "affected_component": "winding",
+    "severity": "critical",
+    "confidence": 0.85,
+    "evidence": [
+     "Phase currents A/B/C: 97.2 / 170.2 / 97.2 A; phase B is highest (170.2 A)",
+     "Current unbalance 40.0% of the mean phase current; negative-sequence ratio 20.0%",
+     "Guides: above 2% needs attention, above 5% is significant, above 15% is severe"
+    ],
+    "sensor_reliability": {
+     "top_oil": {
+      "status": "ok",
+      "reliable": true
+     },
+     "bottom_oil": {
+      "status": "ok",
+      "reliable": true
+     },
+     "fan_current": {
+      "status": "ok",
+      "reliable": true
+     },
+     "oil_level": {
+      "status": "ok",
+      "reliable": true
+     },
+     "moisture": {
+      "status": "ok",
+      "reliable": true
+     },
+     "winding_temp": {
+      "status": "ok",
+      "reliable": true
+     },
+     "h2": {
+      "status": "ok",
+      "reliable": true
+     },
+     "c2h2": {
+      "status": "ok",
+      "reliable": true
+     },
+     "co": {
+      "status": "ok",
+      "reliable": true
+     },
+     "vibration": {
+      "status": "ok",
+      "reliable": true
+     },
+     "vib_harm": {
+      "status": "ok",
+      "reliable": true
+     },
+     "acoustic": {
+      "status": "ok",
+      "reliable": true
+     }
+    },
+    "limitations": [
+     "Covers the five modelled component faults (cooling, oil, winding, insulation, core), phase imbalance and the five sensor fault modes; other sudden electrical events are not modelled.",
+     "Phase diagnosis uses per-phase current measurements and the three-phase load-sharing model; confidence reflects the twin's data quality."
+    ],
+    "category": "phase_imbalance",
+    "sensor_faults": [],
+    "affected_phase": "B",
+    "phase_unbalance_pct": 40.0,
+    "negative_sequence_pct": 20.0,
+    "phase_currents_a": [
+     97.2,
+     170.2,
+     97.2
+    ],
+    "phase_voltages_v": [
+     6264.0,
+     6180.9,
+     6264.0
+    ]
+   },
+   "duration_ms": 4.81,
+   "error": null
+  },
+  {
+   "agent": "prediction",
+   "task": "Predict failure risk and remaining useful life",
+   "status": "completed",
+   "inputs": {
+    "run_id": "28b34ab3f8e2",
+    "t_h": 557.0,
+    "references": [
+     "twin_state",
+     "diagnosis_result"
+    ]
+   },
+   "output": {
+    "agent": "prediction",
+    "status": "completed",
+    "failure_risk": {
+     "7d": 0.0,
+     "14d": 0.0,
+     "30d": 0.0,
+     "by_component_30d": {
+      "cooling": 0.0,
+      "oil": 0.0,
+      "winding": 0.0,
+      "insulation": 0.0,
+      "core": 0.0
+     }
+    },
+    "prediction_horizon": "7, 14 and 30 days ahead; full-life RUL distribution",
+    "rul_estimate": 365.0,
+    "rul_range": [
+     365.0,
+     365.0
+    ],
+    "degradation_trend": {
+     "cooling": {
+      "health_pct": 98.73,
+      "damage": 0.0127,
+      "degrading": false,
+      "growth_rate_per_1000h": 0.0626,
+      "rul_days": {
+       "p10": 365.0,
+       "p50": 365.0,
+       "p90": 365.0
+      },
+      "p_fail_30d": 0.0
+     },
+     "oil": {
+      "health_pct": 99.78,
+      "damage": 0.0022,
+      "degrading": false,
+      "growth_rate_per_1000h": 0.0374,
+      "rul_days": {
+       "p10": 365.0,
+       "p50": 365.0,
+       "p90": 365.0
+      },
+      "p_fail_30d": 0.0
+     },
+     "winding": {
+      "health_pct": 99.4,
+      "damage": 0.006,
+      "degrading": false,
+      "growth_rate_per_1000h": 0.0491,
+      "rul_days": {
+       "p10": 365.0,
+       "p50": 365.0,
+       "p90": 365.0
+      },
+      "p_fail_30d": 0.0
+     },
+     "insulation": {
+      "health_pct": 99.57,
+      "damage": 0.0043,
+      "degrading": false,
+      "growth_rate_per_1000h": 0.0131,
+      "rul_days": {
+       "p10": 365.0,
+       "p50": 365.0,
+       "p90": 365.0
+      },
+      "p_fail_30d": 0.0
+     },
+     "core": {
+      "health_pct": 99.73,
+      "damage": 0.0027,
+      "degrading": false,
+      "growth_rate_per_1000h": 0.0371,
+      "rul_days": {
+       "p10": 365.0,
+       "p50": 365.0,
+       "p90": 365.0
+      },
+      "p_fail_30d": 0.0
+     }
+    },
+    "contributing_factors": [
+     "Operating context: load 0.46 pu, ambient 22.5 C",
+     "Diagnosis: Phase imbalance (phase_imbalance)"
+    ],
+    "model_version": "existing twin model (model.npz + diagnosis.json); trained units {'baseline': 60, 'healthy': 80, 'degradation': 100}; train seeds 1000-1059, 1100-1139, 1200-1239, 2000-2099",
+    "limitations": [
+     "RUL is capped at 365 days and assumes the present daily load and weather profile continues.",
+     "Predictions use only the twin belief (readings and context); ground-truth damage and failure times are never inputs.",
+     "No degradation is currently detected; the forecast reflects normal ageing only."
+    ],
+    "confidence": 0.85,
+    "highest_risk_component": "cooling"
+   },
+   "duration_ms": 13.51,
+   "error": null
+  },
+  {
+   "agent": "simulation",
+   "task": "Run what-if simulation and compare alternatives",
+   "status": "completed",
+   "inputs": {
+    "run_id": "28b34ab3f8e2",
+    "t_h": 557.0,
+    "references": [
+     "twin_state",
+     "diagnosis_result",
+     "prediction_result"
+    ]
+   },
+   "output": {
+    "agent": "simulation",
+    "status": "completed",
+    "scenario_id": "whatif-28b34ab3f8e2",
+    "baseline_results": {
+     "name": "Continue as now",
+     "parameters": {
+      "name": "Continue as now",
+      "load_mult": 1.0,
+      "ambient_offset": 0.0,
+      "heavy_rain": false,
+      "extra_damage": {},
+      "maintain": null,
+      "maintain_day": 0.0,
+      "horizon_days": 30.0,
+      "phase_factors": [
+       0.8,
+       1.4,
+       0.8
+      ]
+     },
+     "p_fail": 0.0,
+     "rul_days": {
+      "p10": 365.0,
+      "p50": 365.0,
+      "p90": 365.0
+     },
+     "end_health": {
+      "cooling": 98.49,
+      "oil": 99.48,
+      "winding": 98.76,
+      "insulation": 99.22,
+      "core": 99.06
+     },
+     "weakest_component": "cooling",
+     "peak_hotspot_c": 85.51,
+     "equivalent_ageing_days": 1.82
+    },
+    "alternative_results": [
+     {
+      "name": "Rebalance phase distribution",
+      "parameters": {
+       "name": "Rebalance phase distribution",
+       "load_mult": 1.0,
+       "ambient_offset": 0.0,
+       "heavy_rain": false,
+       "extra_damage": {},
+       "maintain": null,
+       "maintain_day": 0.0,
+       "horizon_days": 30.0,
+       "phase_factors": [
+        1.0,
+        1.0,
+        1.0
+       ]
+      },
+      "p_fail": 0.0,
+      "rul_days": {
+       "p10": 365.0,
+       "p50": 365.0,
+       "p90": 365.0
+      },
+      "end_health": {
+       "cooling": 98.51,
+       "oil": 99.5,
+       "winding": 98.91,
+       "insulation": 99.24,
+       "core": 99.21
+      },
+      "weakest_component": "cooling",
+      "peak_hotspot_c": 74.01,
+      "equivalent_ageing_days": 0.64
+     },
+     {
+      "name": "Rebalance and reduce load to 85%",
+      "parameters": {
+       "name": "Rebalance and reduce load to 85%",
+       "load_mult": 0.85,
+       "ambient_offset": 0.0,
+       "heavy_rain": false,
+       "extra_damage": {},
+       "maintain": null,
+       "maintain_day": 0.0,
+       "horizon_days": 30.0,
+       "phase_factors": [
+        1.0,
+        1.0,
+        1.0
+       ]
+      },
+      "p_fail": 0.0,
+      "rul_days": {
+       "p10": 365.0,
+       "p50": 365.0,
+       "p90": 365.0
+      },
+      "end_health": {
+       "cooling": 98.55,
+       "oil": 99.56,
+       "winding": 99.0,
+       "insulation": 99.24,
+       "core": 99.25
+      },
+      "weakest_component": "cooling",
+      "peak_hotspot_c": 66.44,
+      "equivalent_ageing_days": 0.31
+     },
+     {
+      "name": "Reduce load to 70% (imbalance unchanged)",
+      "parameters": {
+       "name": "Reduce load to 70% (imbalance unchanged)",
+       "load_mult": 0.7,
+       "ambient_offset": 0.0,
+       "heavy_rain": false,
+       "extra_damage": {},
+       "maintain": null,
+       "maintain_day": 0.0,
+       "horizon_days": 30.0,
+       "phase_factors": null
+      },
+      "p_fail": 0.0,
+      "rul_days": {
+       "p10": 365.0,
+       "p50": 365.0,
+       "p90": 365.0
+      },
+      "end_health": {
+       "cooling": 98.58,
+       "oil": 99.62,
+       "winding": 99.07,
+       "insulation": 99.24,
+       "core": 99.28
+      },
+      "weakest_component": "cooling",
+      "peak_hotspot_c": 58.87,
+      "equivalent_ageing_days": 0.15
+     },
+     {
+      "name": "Increase load by 25% (imbalance unchanged)",
+      "parameters": {
+       "name": "Increase load by 25% (imbalance unchanged)",
+       "load_mult": 1.25,
+       "ambient_offset": 0.0,
+       "heavy_rain": false,
+       "extra_damage": {},
+       "maintain": null,
+       "maintain_day": 0.0,
+       "horizon_days": 30.0,
+       "phase_factors": null
+      },
+      "p_fail": 0.0,
+      "rul_days": {
+       "p10": 365.0,
+       "p50": 365.0,
+       "p90": 365.0
+      },
+      "end_health": {
+       "cooling": 98.4,
+       "oil": 99.37,
+       "winding": 98.72,
+       "insulation": 99.21,
+       "core": 99.12
+      },
+      "weakest_component": "cooling",
+      "peak_hotspot_c": 87.34,
+      "equivalent_ageing_days": 2.32
+     },
+     {
+      "name": "Ambient temperature +5 C",
+      "parameters": {
+       "name": "Ambient temperature +5 C",
+       "load_mult": 1.0,
+       "ambient_offset": 5.0,
+       "heavy_rain": false,
+       "extra_damage": {},
+       "maintain": null,
+       "maintain_day": 0.0,
+       "horizon_days": 30.0,
+       "phase_factors": null
+      },
+      "p_fail": 0.0,
+      "rul_days": {
+       "p10": 365.0,
+       "p50": 365.0,
+       "p90": 365.0
+      },
+      "end_health": {
+       "cooling": 98.45,
+       "oil": 99.43,
+       "winding": 98.85,
+       "insulation": 99.23,
+       "core": 99.21
+      },
+      "weakest_component": "cooling",
+      "peak_hotspot_c": 76.94,
+      "equivalent_ageing_days": 0.94
+     }
+    ],
+    "comparison": {
+     "target_component": "winding",
+     "baseline_p_fail": 0.0,
+     "alternatives": [
+      {
+       "name": "Rebalance phase distribution",
+       "delta_p_fail": 0.0,
+       "delta_rul_days": 0.0,
+       "delta_target_health": 0.15,
+       "lowers_failure_risk": false
+      },
+      {
+       "name": "Rebalance and reduce load to 85%",
+       "delta_p_fail": 0.0,
+       "delta_rul_days": 0.0,
+       "delta_target_health": 0.24,
+       "lowers_failure_risk": false
+      },
+      {
+       "name": "Reduce load to 70% (imbalance unchanged)",
+       "delta_p_fail": 0.0,
+       "delta_rul_days": 0.0,
+       "delta_target_health": 0.31,
+       "lowers_failure_risk": false
+      },
+      {
+       "name": "Increase load by 25% (imbalance unchanged)",
+       "delta_p_fail": 0.0,
+       "delta_rul_days": 0.0,
+       "delta_target_health": -0.04,
+       "lowers_failure_risk": false
+      },
+      {
+       "name": "Ambient temperature +5 C",
+       "delta_p_fail": 0.0,
+       "delta_rul_days": 0.0,
+       "delta_target_health": 0.09,
+       "lowers_failure_risk": false
+      }
+     ],
+     "best_by_failure_risk": "Rebalance phase distribution",
+     "best_by_target_health": "Reduce load to 70% (imbalance unchanged)",
+     "load_reduction_supported": true,
+     "phase_imbalance_supported": true,
+     "phase_rebalance_supported": true
+    },
+    "execution_time_ms": 1448.9,
+    "limitations": [
+     "Simulations run on sampled copies of the twin belief (existing what-if engine); the live twin is untouched.",
+     "Phase imbalance is modelled as extra winding hot-spot and losses on the most loaded phase through the existing nominal thermal model.",
+     "Monte Carlo results are model estimates, not measurements."
+    ]
+   },
+   "duration_ms": 1449.38,
+   "error": null
+  },
+  {
+   "agent": "maintenance",
+   "task": "Recommend a maintenance or operational action",
+   "status": "completed",
+   "inputs": {
+    "run_id": "28b34ab3f8e2",
+    "t_h": 557.0,
+    "references": [
+     "twin_state",
+     "diagnosis_result",
+     "prediction_result",
+     "simulation_results"
+    ]
+   },
+   "output": {
+    "agent": "maintenance",
+    "status": "completed",
+    "recommended_action": "Investigate phase imbalance",
+    "priority": "high",
+    "reasoning": [
+     "All signals match the behaviour expected for this load and weather",
+     "Failure probability in 30 days is 0%",
+     "Diagnosis: Phase imbalance (category phase_imbalance, confidence 0.85)",
+     "Simulation: 'Rebalance phase distribution' changes 30-day failure probability by +0.00% and target health by +0.1 points versus continuing as now",
+     "Diagnosis confirms phase imbalance; redistribute single-phase loads across phases A, B and C to lower the hottest-phase current and winding hot spot. This is an electrical measurement finding, not confirmed winding damage."
+    ],
+    "diagnostic_evidence": {
+     "fault_type": "Phase imbalance",
+     "category": "phase_imbalance",
+     "affected_component": "winding",
+     "severity": "critical",
+     "confidence": 0.85,
+     "evidence": [
+      "Phase currents A/B/C: 97.2 / 170.2 / 97.2 A; phase B is highest (170.2 A)",
+      "Current unbalance 40.0% of the mean phase current; negative-sequence ratio 20.0%",
+      "Guides: above 2% needs attention, above 5% is significant, above 15% is severe"
+     ]
+    },
+    "prediction_evidence": {
+     "failure_risk_30d": 0.0,
+     "rul_estimate": 365.0,
+     "rul_range": [
+      365.0,
+      365.0
+     ],
+     "highest_risk_component": "cooling",
+     "contributing_factors": [
+      "Operating context: load 0.46 pu, ambient 22.5 C",
+      "Diagnosis: Phase imbalance (phase_imbalance)"
+     ]
+    },
+    "simulation_evidence": {
+     "target_component": "winding",
+     "baseline_p_fail": 0.0,
+     "alternatives": [
+      {
+       "name": "Rebalance phase distribution",
+       "delta_p_fail": 0.0,
+       "delta_rul_days": 0.0,
+       "delta_target_health": 0.15,
+       "lowers_failure_risk": false
+      },
+      {
+       "name": "Rebalance and reduce load to 85%",
+       "delta_p_fail": 0.0,
+       "delta_rul_days": 0.0,
+       "delta_target_health": 0.24,
+       "lowers_failure_risk": false
+      },
+      {
+       "name": "Reduce load to 70% (imbalance unchanged)",
+       "delta_p_fail": 0.0,
+       "delta_rul_days": 0.0,
+       "delta_target_health": 0.31,
+       "lowers_failure_risk": false
+      },
+      {
+       "name": "Increase load by 25% (imbalance unchanged)",
+       "delta_p_fail": 0.0,
+       "delta_rul_days": 0.0,
+       "delta_target_health": -0.04,
+       "lowers_failure_risk": false
+      },
+      {
+       "name": "Ambient temperature +5 C",
+       "delta_p_fail": 0.0,
+       "delta_rul_days": 0.0,
+       "delta_target_health": 0.09,
+       "lowers_failure_risk": false
+      }
+     ],
+     "best_by_failure_risk": "Rebalance phase distribution"
+    },
+    "expected_benefit": "Rebalancing phases lowers the hottest-phase current and winding hot spot; the simulation agent compares rebalancing against load reduction.",
+    "review_status": "pending",
+    "action_code": "continue",
+    "title": "Continue normal operation",
+    "component": null,
+    "suggested_plan": {
+     "day": null,
+     "load": 1.0,
+     "expected": null,
+     "do_nothing": null
+    },
+    "options": [],
+    "assessment": {
+     "confirmed_fault": true,
+     "suspected_fault": false,
+     "predicted_future_risk": false,
+     "simulation_only": true,
+     "evidence_class": "confirmed_fault"
+    },
+    "approval_required": true,
+    "executed": false,
+    "limitations": [
+     "This agent only recommends; it does not execute maintenance or change operating conditions. An engineer must approve, reject or modify the plan.",
+     "Cost figures are utility order-of-magnitude estimates in twin/asset.py and must be replaced with the owner's figures."
+    ]
+   },
+   "duration_ms": 8.58,
+   "error": null
+  },
+  {
+   "agent": "orchestrator",
+   "task": "Route agents and assemble final engineering decision",
+   "status": "completed",
+   "inputs": {
+    "run_id": "28b34ab3f8e2",
+    "agent_status": {
+     "diagnosis": "completed",
+     "prediction": "completed",
+     "simulation": "completed",
+     "maintenance": "completed"
+    }
+   },
+   "output": {
+    "workflow_status": "completed",
+    "final_decision": {
+     "partial": false,
+     "errors": [],
+     "recommended_action": "Investigate phase imbalance",
+     "priority": "high",
+     "title": "Continue normal operation",
+     "component": null,
+     "review_status": "pending",
+     "evidence_class": "confirmed_fault",
+     "reasoning": [
+      "All signals match the behaviour expected for this load and weather",
+      "Failure probability in 30 days is 0%",
+      "Diagnosis: Phase imbalance (category phase_imbalance, confidence 0.85)",
+      "Simulation: 'Rebalance phase distribution' changes 30-day failure probability by +0.00% and target health by +0.1 points versus continuing as now",
+      "Diagnosis confirms phase imbalance; redistribute single-phase loads across phases A, B and C to lower the hottest-phase current and winding hot spot. This is an electrical measurement finding, not confirmed winding damage."
+     ],
+     "expected_benefit": "Rebalancing phases lowers the hottest-phase current and winding hot spot; the simulation agent compares rebalancing against load reduction.",
+     "awaiting_engineer_review": true,
+     "agents_used": [
+      "diagnosis",
+      "prediction",
+      "simulation",
+      "maintenance"
+     ]
+    }
+   },
+   "duration_ms": 0.06,
+   "error": null
+  }
+ ],
+ "errors": [],
+ "workflow_status": "completed",
+ "final_decision": {
+  "partial": false,
+  "errors": [],
+  "recommended_action": "Investigate phase imbalance",
+  "priority": "high",
+  "title": "Continue normal operation",
+  "component": null,
+  "review_status": "pending",
+  "evidence_class": "confirmed_fault",
+  "reasoning": [
+   "All signals match the behaviour expected for this load and weather",
+   "Failure probability in 30 days is 0%",
+   "Diagnosis: Phase imbalance (category phase_imbalance, confidence 0.85)",
+   "Simulation: 'Rebalance phase distribution' changes 30-day failure probability by +0.00% and target health by +0.1 points versus continuing as now",
+   "Diagnosis confirms phase imbalance; redistribute single-phase loads across phases A, B and C to lower the hottest-phase current and winding hot spot. This is an electrical measurement finding, not confirmed winding damage."
+  ],
+  "expected_benefit": "Rebalancing phases lowers the hottest-phase current and winding hot spot; the simulation agent compares rebalancing against load reduction.",
+  "awaiting_engineer_review": true,
+  "agents_used": [
+   "diagnosis",
+   "prediction",
+   "simulation",
+   "maintenance"
+  ]
+ },
+ "routing": [
+  "phase_imbalance abnormality -> prediction",
+  "prediction completed -> simulation",
+  "simulation completed -> maintenance",
+  "maintenance completed -> finalize"
+ ],
+ "orchestration_ms": 1482.62,
+ "orchestration_overhead_ms": 6.34
+}

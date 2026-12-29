@@ -1,0 +1,20 @@
+{
+ "score_thr": 2.0746834089680686,
+ "forest_thr": 0.6487519659534323,
+ "consistency_thr": 35.462744939480935,
+ "commission_ridge": 0.3,
+ "train_units": {
+  "baseline": 60,
+  "healthy": 80,
+  "degradation": 100
+ },
+ "train_seeds": "1000-1059, 1100-1139, 1200-1239, 2000-2099",
+ "classes": [
+  "normal",
+  "cooling",
+  "oil",
+  "winding",
+  "insulation",
+  "core"
+ ]
+}

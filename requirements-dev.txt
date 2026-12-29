@@ -1,0 +1,6 @@
+# tests, training and evaluation
+-r requirements.txt
+scikit-learn>=1.6
+xgboost-cpu>=3.0
+pytest>=8
+httpx>=0.27

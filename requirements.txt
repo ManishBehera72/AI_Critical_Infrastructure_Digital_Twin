@@ -1,0 +1,5 @@
+numpy>=2.1
+fastapi>=0.115
+uvicorn[standard]>=0.32
+# multi-agent orchestration (twin/agents)
+langgraph>=0.2

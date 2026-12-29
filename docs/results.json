@@ -1,0 +1,201 @@
+{
+ "generated_by": "scripts/evaluate.py",
+ "quick": false,
+ "seeds": "20000-20599 (training 1000-2099, tuning 9000-9599)",
+ "machine": "4 vCPU, Python 3.13.18",
+ "data": "synthetic simulator data only",
+ "detection": {
+  "episodes": {
+   "asset": 50,
+   "healthy": 30,
+   "sensor": 40
+  },
+  "precision": 0.9259259259259259,
+  "recall": 1.0,
+  "f1": 0.9615384615384615,
+  "missed": 0,
+  "false_alarm_episodes": 4,
+  "false_alarm_time": 0.007244277021153289,
+  "detection_days": 4.327110746003941,
+  "damage_at_alert": 0.06346183633456001,
+  "localisation": 0.98,
+  "failures": 41,
+  "warned": 1.0,
+  "lead_days": [
+   18.385416666666668,
+   34.385416666666664,
+   57.177083333333336
+  ]
+ },
+ "prediction": {
+  "rul_error_half_median": 0.12714065841192035,
+  "rul_half_within_20": 0.7560975609756098,
+  "rul_half_bias": 0.012749591803890953,
+  "rul_interval80_coverage": 0.9006085192697769,
+  "damage_mae": 0.03051091132241205,
+  "localisation_all": 1.0,
+  "rul_mae_by_life": {
+   "20-30%": 7.9307463387073645,
+   "30-40%": 6.005874463425973,
+   "40-50%": 4.185601281973259,
+   "50-60%": 3.708492075646945,
+   "60-70%": 3.354343426624796,
+   "70-80%": 3.208245717419243,
+   "80-90%": 3.029623541677769,
+   "90-100%": 3.061891701109962
+  },
+  "brier_7d": 0.04379145554890619,
+  "brier_7d_no_skill": 0.14225419653962534,
+  "ece_7d": 0.02150608418112906,
+  "reliability_7d": [
+   {
+    "predicted": 0.01673242286292362,
+    "observed": 0.019347496206373292,
+    "n": 2636
+   },
+   {
+    "predicted": 0.29462745098039217,
+    "observed": 0.38235294117647056,
+    "n": 170
+   },
+   {
+    "predicted": 0.4909832134292566,
+    "observed": 0.6258992805755396,
+    "n": 139
+   },
+   {
+    "predicted": 0.6986821705426356,
+    "observed": 0.8294573643410853,
+    "n": 129
+   },
+   {
+    "predicted": 0.931181592039801,
+    "observed": 0.9850746268656716,
+    "n": 268
+   }
+  ],
+  "brier_14d": 0.05959704102666401,
+  "brier_14d_no_skill": 0.2247549548910714,
+  "ece_14d": 0.0384460402952324,
+  "reliability_14d": [
+   {
+    "predicted": 0.03586849315068494,
+    "observed": 0.0136986301369863,
+    "n": 1825
+   },
+   {
+    "predicted": 0.28709375000000004,
+    "observed": 0.26875,
+    "n": 320
+   },
+   {
+    "predicted": 0.4985664335664336,
+    "observed": 0.5524475524475524,
+    "n": 286
+   },
+   {
+    "predicted": 0.6968207282913167,
+    "observed": 0.8445378151260504,
+    "n": 238
+   },
+   {
+    "predicted": 0.9486032689450222,
+    "observed": 0.9955423476968797,
+    "n": 673
+   }
+  ]
+ },
+ "fixed_limits": {
+  "precision": 0.3,
+  "recall": 0.66,
+  "f1": 0.41250000000000003,
+  "false_alarm_episodes": 77,
+  "detection_days": 6.511782356132031
+ },
+ "sensors": {
+  "episodes": 40,
+  "detected": 1.0,
+  "correct_sensor": 0.975,
+  "mistaken_for_asset_fault": 0.075,
+  "without_sensor_checks": 0.7,
+  "median_hours": 2.3587148177526274,
+  "good_sensor_wrongly_excluded": 0.0125,
+  "by_mode": {
+   "dropout": 1.0,
+   "stuck": 1.0,
+   "drift": 1.0,
+   "bias": 1.0,
+   "noise": 1.0
+  }
+ },
+ "state": {
+  "hotspot_rmse": 1.652777816966544,
+  "update_ms_median": 0.23325525006612224,
+  "update_ms_p99": 0.9705679800947568,
+  "update_ms_max": 976.4309249999314
+ },
+ "whatif": {
+  "cases": 60,
+  "health_mae": 4.268749725570531,
+  "interval80_coverage": 1.0,
+  "direction_correct": 1.0,
+  "ms_median": 56.74787300006301,
+  "ms_max": 59.869036000009146,
+  "by_scenario": {
+   "as now": {
+    "pred": 41.1395,
+    "true": 41.4714426467395
+   },
+   "load +25%": {
+    "pred": 29.02,
+    "true": 28.180671044805564
+   },
+   "load -30%": {
+    "pred": 49.434000000000005,
+    "true": 49.57455249345345
+   }
+  }
+ },
+ "policies": {
+  "run to failure": {
+   "mean_cost_lakh": 91.59999999999998,
+   "mean_downtime_h": 168.0,
+   "failures": 20,
+   "runs": 20
+  },
+  "calendar": {
+   "mean_cost_lakh": 26.72,
+   "mean_downtime_h": 68.4,
+   "failures": 4,
+   "runs": 20
+  },
+  "fixed limits": {
+   "mean_cost_lakh": 19.8325,
+   "mean_downtime_h": 63.0,
+   "failures": 0,
+   "runs": 20
+  },
+  "twin": {
+   "mean_cost_lakh": 12.459999999999997,
+   "mean_downtime_h": 39.6,
+   "failures": 0,
+   "runs": 20
+  }
+ },
+ "ablation": {
+  "filter_only": {
+   "precision": 0.9523809523809523,
+   "recall": 1.0,
+   "f1": 0.975609756097561,
+   "detection_days": 4.017222355474971,
+   "localisation": 1.0
+  },
+  "full_same_runs": {
+   "precision": 0.9523809523809523,
+   "recall": 1.0,
+   "f1": 0.975609756097561,
+   "detection_days": 4.017222355474971,
+   "localisation": 1.0
+  }
+ }
+}
